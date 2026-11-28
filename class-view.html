@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course View</title>
+  <link href="node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body class="bg-white">
+
+  <!-- Navbar with Tabs -->
+  <nav class="navbar navbar-light bg-white border-bottom px-3 py-0 sticky-top">
+    <div class="d-flex align-items-center py-2">
+      <a href="index.html" class="btn btn-light rounded-circle me-2"><i class="bi bi-arrow-left"></i></a>
+      <div><b id="navTitle" class="d-block">Course</b><small id="navSec" class="text-muted">Section</small></div>
+    </div>
+    <ul class="nav nav-underline border-0 align-self-end">
+      <li class="nav-item"><button class="nav-link active fw-semibold py-3" data-bs-toggle="tab" data-bs-target="#stream">Stream</button></li>
+      <li class="nav-item"><button class="nav-link text-secondary fw-semibold py-3" data-bs-toggle="tab" data-bs-target="#work">Classwork</button></li>
+      <li class="nav-item"><button class="nav-link text-secondary fw-semibold py-3" data-bs-toggle="tab" data-bs-target="#people">People</button></li>
+    </ul>
+    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width:36px;height:36px;">A</div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container py-4" style="max-width: 900px;">
+    <div class="tab-content">
+      
+      <!-- STREAM TAB -->
+      <div class="tab-pane fade show active" id="stream">
+        <div id="banner" class="card bg-primary text-white border-0 rounded-3 p-4 mb-4" style="min-height:180px;">
+          <div class="mt-auto"><h1 id="banTitle" class="h2 fw-bold mb-0">Course</h1><p id="banSec" class="mb-0">Section</p></div>
+        </div>
+        <div class="card shadow-sm mb-3">
+          <div class="card-body d-flex gap-2">
+            <input type="text" id="postInput" class="form-control bg-light rounded-pill" placeholder="Announce something to your class (press Enter)...">
+          </div>
+        </div>
+        <div id="feed">
+          <div class="card mb-3"><div class="card-body"><b>Welcome!</b> Check the Classwork tab for your upcoming assignments.</div></div>
+        </div>
+      </div>
+
+      <!-- CLASSWORK TAB -->
+      <div class="tab-pane fade" id="work">
+        <h5 class="text-primary border-bottom pb-2 mb-3">Assignments</h5>
+        <a id="workLink" href="assignment.html" class="list-group-item list-group-item-action border rounded p-3 d-flex justify-content-between">
+          <span><i class="bi bi-clipboard-check text-primary me-2"></i><b id="workTitle">Course Assignment</b></span>
+          <small class="text-muted">Due Friday</small>
+        </a>
+      </div>
+
+      <!-- PEOPLE TAB -->
+      <div class="tab-pane fade" id="people">
+        <h5 class="text-primary border-bottom pb-2 mb-3">Teacher</h5>
+        <p id="teacherName" class="fw-medium mb-4">Instructor</p>
+        <h5 class="text-primary border-bottom pb-2 mb-3">Classmates</h5>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item px-0">Maya Lin</li>
+          <li class="list-group-item px-0">Liam O'Connor</li>
+          <li class="list-group-item px-0">Zoya Patel</li>
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const q = new URLSearchParams(window.location.search);
+    const name = q.get('name') || 'Web Development';
+    const sec = q.get('sec') || 'Sec A';
+    const teacher = q.get('teacher') || 'Prof. Sarah';
+    const color = q.get('color') || 'bg-primary';
+
+    document.title = name;
+    document.getElementById('navTitle').textContent = name;
+    document.getElementById('navSec').textContent = sec;
+    document.getElementById('banTitle').textContent = name;
+    document.getElementById('banSec').textContent = sec;
+    document.getElementById('teacherName').textContent = teacher;
+    document.getElementById('banner').className = `card ${color} text-white border-0 rounded-3 p-4 mb-4`;
+    document.getElementById('workTitle').textContent = `${name} Lab`;
+    document.getElementById('workLink').href = `assignment.html?title=${encodeURIComponent(name + ' Lab')}&course=${encodeURIComponent(name)}`;
+
+    document.getElementById('postInput').addEventListener('keypress', e => {
+      if (e.key === 'Enter' && e.target.value.trim()) {
+        document.getElementById('feed').insertAdjacentHTML('afterbegin', `<div class="card mb-3 border-primary"><div class="card-body"><b>You:</b> ${e.target.value}</div></div>`);
+        e.target.value = '';
+      }
+    });
+  </script>
+</body>
+</html>
